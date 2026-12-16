@@ -1,0 +1,25 @@
+#budget {align-items:center;scroll-margin-top:4rem}
+#budget h2 {margin:.55rem 0 .8rem}
+.budget-fields {display:grid;grid-template-columns:2fr 3fr;gap:1rem;margin:1.4rem 0 .65rem}
+.budget-fields :is(input,select) {display:block;width:100%;min-height:48px;border-width:2px;border-radius:10px;padding:0 .7rem;margin-top:.35rem;color:#f5f2ec}
+.budget-fields label {min-width:0}
+#budget .border-red-400 {border-color:#ff8585}
+#warning {color:#ffa6a6;margin:.4rem 0}
+#budget .extra {display:flex;gap:.8rem;align-items:center;min-height:46px;cursor:pointer}
+.extra input {width:21px;height:21px;accent-color:#ffbc5c}
+.extra span {margin-left:auto;color:#c2cad8}
+#clearBudget {min-height:46px;cursor:pointer;font-weight:700}
+#clearBudget:hover {text-decoration:underline}
+#budget :focus-visible {outline:3px solid #ffbc5c;outline-offset:3px}
+.stub {background:#ffca7b;color:#191923;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0003;max-width:490px;width:100%;justify-self:end}
+.stub>div,.stub dl div {display:flex;align-items:center;justify-content:space-between}
+.stub .serial {background:#ffb34c;font:bold .79rem monospace;letter-spacing:.1em;padding:1.25rem 7%}
+.stub dl {padding:1.2rem 7%;line-height:2.15}
+.stub dd {font-weight:bold;font-variant-numeric:tabular-nums}
+.stub .sum {position:relative;border-top:2px dashed #19192370;margin:0;padding:1.3rem 7%;font-weight:bold}
+.sum strong {font:800 clamp(1.55rem,3.2vw,2.8rem) Manrope,Arial,sans-serif;letter-spacing:-.04em}
+.stub .sum::before,.stub .sum::after {content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#101521;left:-12px}
+.stub .sum::after {left:auto;right:-12px}
+.stub .barcode {height:32px;margin:0 7% 1.6rem;background:repeating-linear-gradient(90deg,#191923 0 2px,transparent 2px 5px,#191923 5px 6px,transparent 6px 8px,#191923 8px 13px,transparent 13px 16px,#191923 16px 19px,transparent 19px 21px)}
+@media(max-width:460px),(min-width:768px) and (max-width:880px){.budget-fields{grid-template-columns:1fr}}
+@media(max-width:767px){.stub{justify-self:center}}

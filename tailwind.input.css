@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./navigation.js";
+@theme {
+ --color-night: #101521;
+ --color-surface: #1c2433;
+ --color-light: #f5f2ec;
+ --color-soft: #c2cad8;
+ --color-honey: #ffbc5c;
+ --color-line: #364359;
+ --font-sans: Inter, Arial, sans-serif;
+ --font-display: Manrope, Arial, sans-serif;
+}
+@source "./assets/js/widget.js";

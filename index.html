@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кінобюджет і підбір фільмів на вечір українською — Вечір у кадрі</title>
+    <meta
+      name="description"
+      content="Не знаєте, що подивитися ввечері? Дайте відповіді на 4 запитання й отримайте 2 фільми під ваш настрій. Дізнайтеся, де їх дивитися. Спробуйте!">
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="custom-styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/validation.js"></script>
+    <script defer src="quiz.js"></script>
+    <script defer src="navigation.js"></script>
+    <script defer src="weather.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <link rel="stylesheet" href="assets/css/media.css">
+  <link rel="stylesheet" href="assets/css/widget.css">
+    <script defer src="assets/js/widget.js"></script>
+  </head>
+  <body id="top" class="bg-night text-light antialiased">
+    <a title="До основного вмісту" href="#main" class="bg-night sr-only z-50 focus:not-sr-only focus:fixed focus:p-4"
+      >До основного вмісту</a>
+    <header class="border-line relative z-20 border-b">
+      <div
+        class="mx-auto flex w-full max-w-[1244px] flex-wrap items-center justify-between gap-2 px-5 py-4 sm:px-8"
+      >
+        <a title="Вечір у кадрі" href="#top"
+          class="font-display flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-tight lg:text-xl"
+          ><img src="assets/icons/logo.svg" width="44" height="28" alt="">Вечір у кадрі</a>
+        <button
+          type="button"
+          id="toggle"
+          aria-controls="menu"
+          aria-expanded="false"
+          class="border-line hover:text-honey flex min-h-11 items-center gap-2 rounded-lg border px-3 md:hidden"
+        >
+          <span aria-hidden="true">☰</span> Меню
+        </button>
+        <nav
+          id="menu"
+          aria-label="Головне меню"
+          class="hidden w-full flex-col gap-1 text-sm font-semibold md:flex md:w-auto md:flex-row md:items-center md:gap-5 lg:gap-9"
+        >
+          <a title="Як це працює" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#how"
+            >Як це працює</a>
+          <details id="dropdown" class="relative">
+            <summary
+              class="hover:text-honey focus-visible:text-honey flex min-h-11 list-none items-center gap-2 transition-colors"
+            >
+              Добірки <span aria-hidden="true" class="chevron transition-transform">⌄</span>
+            </summary>
+            <div
+              class="border-line bg-surface rounded-xl border p-2 shadow-xl md:absolute md:top-full md:left-1/2 md:w-60 md:-translate-x-1/2"
+            >
+              <a title="Легка комедія" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-0"
+                >Легка комедія</a><a title="Пригоди для родини" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-1"
+                >Пригоди для родини</a><a title="Вечір удвох" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-2"
+                >Вечір удвох</a><a title="Разом із друзями" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-3"
+                >Разом із друзями</a><a title="Наодинці з кіно" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-4"
+                >Наодинці з кіно</a><a title="Вибір навмання" class="hover:text-honey focus-visible:text-honey hover:bg-night flex min-h-11 items-center rounded-lg px-3 transition-colors"
+                href="#set-5"
+                >Вибір навмання</a>
+            </div>
+          </details>
+          <a href="#artwork" class="hover:text-honey flex min-h-11 items-center">Галерея</a>
+          <a href="#feedback" class="hover:text-honey flex min-h-11 items-center">Написати</a>
+          <a title="Кінозал" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#film"
+            >Кінозал</a>
+          <a title="Обрати фільм" class="bg-honey text-night inline-flex min-h-12 items-center justify-center gap-3 rounded-lg px-6 py-3 font-bold transition hover:bg-[#ffd08c] focus-visible:ring-2 focus-visible:ring-white active:scale-95 md:hidden"
+            href="#pick"
+            >Обрати фільм</a>
+        </nav>
+        <a title="Обрати фільм" href="#pick"
+          class="bg-honey text-night hidden min-h-12 items-center justify-center gap-3 rounded-lg px-6 py-3 text-sm font-bold transition hover:bg-[#ffd08c] focus-visible:ring-2 focus-visible:ring-white active:scale-95 md:inline-flex"
+          >Обрати фільм</a>
+      </div>
+    </header>
+    <main id="main">
+      <section
+        class="relative isolate mx-auto grid w-full max-w-[1244px] items-center overflow-hidden px-5 pt-10 sm:px-8 md:min-h-[440px] md:py-16 lg:min-h-[510px] xl:min-h-[570px]"
+      >
+        <div class="md:w-[60%]">
+          <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase"><span aria-hidden="true" id="typed-text">Кіно під твій настрій</span><span class="sr-only">Кіно під твій настрій</span></p>
+          <h1
+            class="font-display text-[clamp(1.72rem,7.8vw,3rem)] leading-[1.12] font-extrabold tracking-[-0.045em] md:text-[clamp(2rem,4.35vw,4rem)]"
+          >
+            Фільм на вечір <span class="text-honey block">за чотири запитання</span>
+          </h1>
+          <p class="text-soft mt-5 mb-7 max-w-md md:w-4/5 lg:text-lg">
+            Розкажи, як хочеш провести вечір. Запропонуємо два фільми й пояснимо, чому їх варто подивитися.
+          </p>
+          <a title="Обрати фільм" class="bg-honey text-night inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-3 rounded-lg px-6 py-3 font-bold transition hover:bg-[#ffd08c] focus-visible:ring-2 focus-visible:ring-white active:scale-95"
+            href="#pick"
+            ><span class="icon icon-play" aria-hidden="true"></span>Обрати фільм</a>
+        </div>
+        <img
+          src="assets/images/hero.webp" fetchpriority="high"
+          class="screen -z-10 h-[min(80vw,460px)] w-full object-cover object-right md:absolute md:right-6 md:h-auto md:w-[85%]"
+          alt=""
+          width="1672"
+          height="941">
+      </section>
+      <section class="wrap7 benefits" aria-label="Переваги підбору">
+        <div><h2>Без реєстрації</h2><p>Відповіді залишаються у браузері.</p></div>
+        <div><h2>З огляду на час</h2><p>Обмеж тривалість до 90 або 120 хвилин.</p></div>
+        <div><h2>Дві пропозиції</h2><p>Порівняй сюжети без спойлерів.</p></div>
+      </section>
+      <section class="mx-auto w-full max-w-[1244px] scroll-mt-6 px-5 pt-5 pb-14 sm:px-8" id="collections">
+        <div class="head10">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight lg:text-4xl">Добірки на вечір</h2>
+          <div class="tools10">
+            <button class="pause10" type="button">Ⅱ Пауза</button>
+            <button class="prev10" type="button" aria-label="Попередня добірка">←</button>
+            <button class="next10" type="button" aria-label="Наступна добірка">→</button>
+          </div>
+        </div>
+        <div class="swiper reel10" aria-label="Шість добірок фільмів">
+        <div id="gallery" class="swiper-wrapper">
+          <article
+            id="set-0"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/scene-0.svg"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">До 90 хв</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Легка комедія</h3>
+              <p class="text-soft mt-2 mb-3">Коли хочеться посміятися й устигнути до кінця вечора.</p>
+              <button
+                type="button"
+                data-preset="0033"
+                aria-label="Підібрати фільми — Легка комедія"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+          <article
+            id="set-1"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/scene-1.svg"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">До 120 хв</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Пригоди для родини</h3>
+              <p class="text-soft mt-2 mb-3">Збирайтеся разом на історію про мандрівку й дружбу.</p>
+              <button
+                type="button"
+                data-preset="1120"
+                aria-label="Підібрати фільми — Пригоди для родини"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+          <article
+            id="set-2"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/scene-2.svg"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">Без ліміту часу</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Вечір удвох</h3>
+              <p class="text-soft mt-2 mb-3">
+                Теплі історії з незвичайними героями для затишного побачення.
+              </p>
+              <button
+                type="button"
+                data-preset="2312"
+                aria-label="Підібрати фільми — Вечір удвох"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+          <article
+            id="set-3"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/scene-3.svg"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">До 120 хв</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Разом із друзями</h3>
+              <p class="text-soft mt-2 mb-3">Динамічні сюжети, про які буде що обговорити після титрів.</p>
+              <button
+                type="button"
+                data-preset="1131"
+                aria-label="Підібрати фільми — Разом із друзями"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+          <article
+            id="set-4"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/scene-4.svg"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">До 120 хв</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Наодинці з кіно</h3>
+              <p class="text-soft mt-2 mb-3">Спокійний ритм і час подумати про важливе.</p>
+              <button
+                type="button"
+                data-preset="2103"
+                aria-label="Підібрати фільми — Наодинці з кіно"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+          <article
+            id="set-5"
+            class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
+          >
+            <img
+              src="assets/images/screen.png"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="320"
+              class="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="flex grow flex-col items-start px-6 pt-5 pb-3">
+              <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">Без ліміту часу</p>
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Вибір навмання</h3>
+              <p class="text-soft mt-2 mb-3">Довірся випадку й відкрий для себе нову пару фільмів.</p>
+              <button
+                type="button"
+                data-preset="random"
+                aria-label="Підібрати фільми — Вибір навмання"
+                class="text-honey mt-auto flex min-h-11 items-center gap-3 font-bold transition hover:text-white active:scale-95"
+              >
+                Підібрати фільми <span aria-hidden="true" class="icon icon-arrow"></span>
+              </button>
+            </div>
+          </article>
+        </div>
+        </div>
+        <div class="dots10"></div>
+      </section>
+      <section id="how" class="mx-auto mb-14 w-full max-w-[1244px] scroll-mt-6 px-5 sm:px-8">
+        <h2 class="font-display mb-6 text-3xl font-extrabold tracking-tight lg:text-4xl">Як це працює</h2>
+        <p class="text-soft mb-6 max-w-3xl">«Вечір у кадрі» допомагає вибрати кіно для себе, друзів або родини. З невеликого каталогу ми відбираємо фільми за тривалістю й віковою категорією, а потім порівнюємо настрій і компанію.</p>
+        <ol class="grid gap-6 md:grid-cols-3">
+          <li class="border-line border-t pt-4">
+            <h3 class="mb-2 text-lg font-bold"><span class="text-honey mr-2">01</span>Обери настрій</h3>
+            <p class="text-soft">Почни з готової добірки або заповни форму самостійно.</p>
+          </li>
+          <li class="border-line border-t pt-4">
+            <h3 class="mb-2 text-lg font-bold">
+              <span class="text-honey mr-2">02</span>Порівняй два фільми
+            </h3>
+            <p class="text-soft">Перевір тривалість і прочитай короткі описи без спойлерів.</p>
+          </li>
+          <li class="border-line border-t pt-4">
+            <h3 class="mb-2 text-lg font-bold"><span class="text-honey mr-2">03</span>Знайди платформу</h3>
+            <p class="text-soft">Посилання відкриє пошук на JustWatch. Перевір доступність і мову.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="mx-auto w-full max-w-[1244px] scroll-mt-6 px-5 py-7 sm:px-8" id="pick">
+        <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">Підбір фільму</p>
+        <h2
+          class="font-display mb-6 text-3xl font-extrabold tracking-tight lg:text-4xl"
+          tabindex="-1"
+          id="question"
+        >
+          Що подивимося сьогодні?
+        </h2>
+        <form id="quiz">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <fieldset class="border-line bg-surface min-w-0 rounded-2xl border p-5">
+              <legend class="font-display px-2 text-lg font-bold">
+                <span>01</span> Який у тебе настрій?
+              </legend>
+              <label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="mood" value="0">Хочу
+                посміятися</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="mood" value="1">Хочу пригод</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="mood" value="2">Шукаю
+                затишок</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input
+                  class="accent-honey size-4"
+                  type="radio"
+                  name="mood"
+                  value="3"
+                  checked>Байдуже</label
+              >
+            </fieldset>
+            <fieldset class="border-line bg-surface min-w-0 rounded-2xl border p-5">
+              <legend class="font-display px-2 text-lg font-bold">
+                <span>02</span> Скільки маєш часу?
+              </legend>
+              <label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="time" value="0">До 90 хвилин</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="time" value="1">До 120
+                хвилин</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="time" value="2">Понад дві
+                години</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="time" value="3" checked>Без
+                обмежень</label
+              >
+            </fieldset>
+            <fieldset class="border-line bg-surface min-w-0 rounded-2xl border p-5">
+              <legend class="font-display px-2 text-lg font-bold"><span>03</span> З ким дивишся?</legend>
+              <label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="who" value="0">Наодинці</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="who" value="1">Удвох</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="who" value="2">Із сім’єю</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="who" value="3" checked>З
+                друзями</label
+              >
+            </fieldset>
+            <fieldset class="border-line bg-surface min-w-0 rounded-2xl border p-5">
+              <legend class="font-display px-2 text-lg font-bold">
+                <span>04</span> Для якої аудиторії?
+              </legend>
+              <label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="age" value="0">Для всієї
+                родини</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="age" value="1">З підлітками</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="age" value="2">Для дорослих</label
+              ><label class="has-checked:text-honey flex min-h-11 cursor-pointer items-center gap-3"
+                ><input class="accent-honey size-4" type="radio" name="age" value="3" checked>Без
+                обмежень</label
+              >
+            </fieldset>
+          </div>
+          <button
+            class="bg-honey text-night mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-lg px-6 py-3 font-bold transition hover:bg-[#ffd08c] focus-visible:ring-2 focus-visible:ring-white active:scale-95"
+            type="submit"
+          >
+            Показати рекомендації <span class="icon icon-arrow" aria-hidden="true"></span>
+          </button>
+        </form>
+        <noscript>Для підбору за відповідями увімкни JavaScript. Нижче є два приклади фільмів.</noscript>
+      </section>
+      <section class="mx-auto w-full max-w-[1244px] scroll-mt-6 px-5 py-7 sm:px-8" id="results">
+        <h2
+          class="font-display mb-6 text-3xl font-extrabold tracking-tight lg:text-4xl"
+          id="result-title"
+          tabindex="-1"
+          aria-live="polite"
+        >
+          Дві ідеї на вечір
+        </h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="border-line bg-surface flex flex-col rounded-2xl border p-6">
+            <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">Основний варіант</p>
+            <h3 class="font-display text-2xl font-bold">Містер Бін на відпочинку</h3>
+            <p class="meta text-honey my-2">Комедія · 90 хв</p>
+            <p class="summary text-soft mb-4">
+              Незграбний мандрівник прямує до Канн. Легка комедія для короткого вечора.
+            </p>
+            <a title="Де дивитися" class="watch text-honey mt-auto flex min-h-11 items-center gap-2 hover:underline"
+              aria-label="Де дивитися — Містер Бін на відпочинку"
+              href="https://www.justwatch.com/ua/search?q=%D0%9C%D1%96%D1%81%D1%82%D0%B5%D1%80%20%D0%91%D1%96%D0%BD%20%D0%BD%D0%B0%20%D0%B2%D1%96%D0%B4%D0%BF%D0%BE%D1%87%D0%B8%D0%BD%D0%BA%D1%83"
+              >Де дивитися <span class="icon icon-out" aria-hidden="true"></span
+            ></a>
+          </article>
+          <article class="border-line bg-surface flex flex-col rounded-2xl border p-6">
+            <p class="text-honey mb-3 text-xs font-bold tracking-[0.14em] uppercase">Запасний варіант</p>
+            <h3 class="font-display text-2xl font-bold">Паддінгтон</h3>
+            <p class="meta text-honey my-2">Пригоди · 95 хв</p>
+            <p class="summary text-soft mb-4">
+              Ведмедик із Перу шукає дім у Лондоні. Тепла історія для сімейного перегляду.
+            </p>
+            <a title="Де дивитися" class="watch text-honey mt-auto flex min-h-11 items-center gap-2 hover:underline"
+              aria-label="Де дивитися — Паддінгтон"
+              href="https://www.justwatch.com/ua/search?q=%D0%9F%D0%B0%D0%B4%D0%B4%D1%96%D0%BD%D0%B3%D1%82%D0%BE%D0%BD"
+              >Де дивитися <span class="icon icon-out" aria-hidden="true"></span
+            ></a>
+          </article>
+        </div>
+        <p class="text-soft mt-4 text-sm">
+          Пошук відкриється на JustWatch. Перед переглядом перевір мову й умови підписки на платформі.
+        </p>
+        <a title="Змінити відповіді" href="#pick" class="change text-honey mt-4 underline" hidden>Змінити відповіді</a>
+      </section>
+      <!-- Перегляд без залежності від HTTP Referer для YouTube. -->
+      <section class="wrap7 feature7" id="film" aria-labelledby="film-title">
+        <div>
+          <p class="eyebrow">Кінозал · 10 хв</p>
+          <h2 id="film-title">Big Buck Bunny</h2>
+          <p>Спокійний лісовий велетень любить метеликів. Та троє сусідів вирішують випробувати його терпіння.</p>
+          <p>Комедійна короткометражка Blender Foundation без діалогів. Увімкни її, якщо на повний метр сьогодні бракує часу.</p>
+          <a title="Дивитися на YouTube" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Дивитися на YouTube ↗</a>
+        </div>
+        <video class="frame7 movie7" controls playsinline preload="none"
+          aria-label="Big Buck Bunny — короткометражний фільм Blender"
+          poster="https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg">
+          <source src="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4" type="video/mp4">
+          <source src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" type="video/mp4">
+          <a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Дивитися на YouTube</a>
+        </video>
+      </section>
+      <!-- Карта Google Maps. Адреса кінотеатру доступна і без карти. -->
+      <section class="wrap7 feature7" id="cinema" aria-labelledby="cinema-title">
+        <div>
+          <p class="eyebrow">Львів · На великому екрані</p>
+          <h2 id="cinema-title">Планета Кіно</h2>
+          <p>Хочеш піти в кіно? Перевір сеанси у ТРЦ Forum Lviv на вул. Під Дубом, 7Б.</p>
+          <a href="#budget">Порахувати бюджет ↓</a>
+          <a title="Контакти кінотеатру" href="https://planetakino.ua/contacts/">Контакти кінотеатру ↗</a>
+          <a title="Відкрити Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=Forum+Lviv">Відкрити Google Maps ↗</a>
+          <!-- Інформер Open-Meteo запитує лише фіксовані координати Львова. -->
+          <aside aria-label="Погода перед виходом" class="weather7">
+            <h3>Погода у Львові</h3>
+            <p id="forecast" role="status" aria-atomic="true">Для оновлення погоди увімкни JavaScript.</p>
+            <a title="Дані Open-Meteo" href="https://open-meteo.com/">Дані Open-Meteo ↗</a>
+            <button id="refresh" type="button" aria-controls="forecast" disabled>Оновити</button>
+          </aside>
+        </div>
+        <iframe class="frame7 map7" title="Карта проїзду до ТРЦ Forum Lviv у Львові"
+          src="https://www.google.com/maps?q=Forum+Lviv,+Lviv,+Ukraine&amp;hl=uk&amp;z=16&amp;output=embed"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </section>
+      <section id="budget" class="wrap7 grid gap-8 py-14 md:grid-cols-2" aria-labelledby="budgetTitle">
+        <div>
+          <p class="text-honey">КІНОЗАЛ &nbsp; / &nbsp; ПЛАНУВАННЯ</p>
+          <h2 id="budgetTitle" class="font-display text-3xl font-extrabold tracking-tight lg:text-4xl">Скільки коштує вечір?</h2>
+          <p class="text-soft">Ціни умовні. Попкорн і напій додаються до кожного квитка.</p>
+          <div class="budget-fields">
+            <label>Глядачі (1–12)
+              <input class="border-line bg-surface" id="people" type="number" inputmode="numeric" required min="1" max="12" step="1" value="2" aria-describedby="warning">
+            </label>
+            <label>Формат сеансу
+              <select class="border-line bg-surface" id="format" aria-describedby="warning">
+                <option value="2D">2D · 160 грн</option>
+                <option value="3D">3D · 200 грн</option>
+                <option value="IMAX">IMAX · 260 грн</option>
+              </select>
+            </label>
+          </div>
+          <p id="warning" class="hidden" role="alert"></p>
+          <label class="extra"><input type="checkbox" id="corn"> Попкорн <span>+90 грн</span></label>
+          <label class="extra"><input type="checkbox" id="drink"> Напій <span>+50 грн</span></label>
+          <button type="button" id="clearBudget" class="text-honey">↺ Скинути вибір</button>
+        </div>
+        <div class="stub">
+          <div class="serial"><span>ВЕЧІР У КАДРІ</span><span>★ &nbsp; CINEMA</span></div>
+          <dl>
+            <div><dt>Квитки</dt><dd id="tickets">—</dd></div>
+            <div><dt>Перекус</dt><dd id="snacks">—</dd></div>
+            <div><dt>На одного</dt><dd id="each">—</dd></div>
+          </dl>
+          <div class="sum" aria-live="polite" aria-atomic="true">Разом <strong id="total">—</strong></div>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="mx-auto grid w-full max-w-[1244px] gap-8 px-5 py-14 sm:px-8 md:grid-cols-2" id="faq">
+        <div>
+          <h2 class="font-display mb-6 text-3xl font-extrabold tracking-tight lg:text-4xl">
+            Часті запитання
+          </h2>
+          <details class="border-line [&_p]:text-soft border-b py-2 [&_p]:pb-3">
+            <summary class="min-h-11 py-3 font-bold">Як обираються фільми?</summary>
+            <p>
+              Спочатку відсіюємо задовгі стрічки та враховуємо аудиторію. Потім порівнюємо настрій і
+              компанію. Добірка працює з невеликим локальним каталогом.
+            </p>
+          </details>
+          <details class="border-line [&_p]:text-soft border-b py-2 [&_p]:pb-3">
+            <summary class="min-h-11 py-3 font-bold">Чи потрібна реєстрація?</summary>
+            <p>
+              Ні. Відповіді обробляються у твоєму браузері. Після перезавантаження сторінки можна почати
+              спочатку.
+            </p>
+          </details>
+          <details class="border-line [&_p]:text-soft border-b py-2 [&_p]:pb-3">
+            <summary class="min-h-11 py-3 font-bold">Що робити, якщо я вже бачив фільм?</summary>
+            <p>
+              Поглянь на запасний варіант або зміни настрій у
+              <a title="формі підбору" class="underline" href="#pick">формі підбору</a>.
+            </p>
+          </details>
+        </div>
+        <div class="bg-surface flex flex-col justify-center gap-3 rounded-2xl p-8">
+          <h2 class="font-display text-2xl font-bold">Скільки часу є сьогодні?</h2>
+          <p class="text-soft">Маєш десять хвилин? Зазирни в <a title="кінозал" href="#film" class="underline">кінозал</a>. Якщо попереду цілий вечір, обери настрій і компанію.</p>
+          <a title="Підібрати два фільми" class="bg-honey text-night mt-3 inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 font-bold transition hover:bg-[#ffd08c] active:scale-95" href="#pick">Підібрати два фільми</a>
+        </div>
+      </section>
+      <section id="artwork" class="wrap7" aria-labelledby="art-title">
+        <h2 class="font-display text-3xl font-extrabold" id="art-title">За кадром</h2>
+        <p class="text-soft mb-6">Відкрий зображення, щоб роздивитися деталі й перегорнути альбом.</p>
+        <div class="art10">
+          <a href="assets/images/screen.png" data-fancybox="frames" data-caption="Афіша — Світло кінопроєктора на вигнутому екрані"><img loading="lazy" src="assets/images/screen.png" alt="Світло кінопроєктора на вигнутому екрані"><span>Афіша ↗</span></a>
+          <a href="assets/images/mark.png" data-fancybox="frames" data-caption="Знак — Кіноплівка з помаранчевим знаком відтворення"><img loading="lazy" src="assets/images/mark.png" alt="Кіноплівка з помаранчевим знаком відтворення"><span>Знак ↗</span></a>
+          <a href="assets/images/icons.png" data-fancybox="frames" data-caption="Піктограми — Щит, годинник і діаграма"><img loading="lazy" src="assets/images/icons.png" alt="Щит, годинник і діаграма"><span>Піктограми ↗</span></a>
+        </div>
+      </section>
+      <section id="feedback" aria-labelledby="feedback-title" class="wrap7">
+        <div class="feedback-layout">
+          <div class="intro9">
+            <p class="text-honey font-bold">ЗВОРОТНИЙ ЗВ’ЯЗОК</p>
+            <h2 id="feedback-title" class="font-display font-extrabold">Якого фільму бракує?</h2>
+            <p class="text-soft">Порадь стрічку для наступної добірки або розкажи, як зробити підбір зручнішим.</p>
+            <div class="ticket9" aria-hidden="true">
+              <span class="icon icon-film"></span><b>Вечір у кадрі</b><span>ЗАЛ 09</span>
+            </div>
+            <details id="privacy">
+              <summary class="text-honey">Політика конфіденційності</summary>
+              <p>Це навчальна форма. Сторінка перевіряє дані лише в браузері, не зберігає й не передає їх на сервер. Для перевірки використовуй вигадані контакти.</p>
+            </details>
+          </div>
+          <form id="feedback-form" class="bg-surface rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-6" novalidate>
+            <p class="wide text-soft text-sm">Усі поля обов’язкові. Для проби введи вигадані контакти. Дані не надсилаються.</p>
+            <div>
+              <label for="name">Ім’я</label>
+              <input required id="name" name="name" autocomplete="name" type="text" minlength="2" maxlength="60" placeholder="Марія" aria-describedby="nameError" aria-invalid="false">
+              <p id="nameError" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="phone">Телефон</label>
+              <input required id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380501234567" aria-invalid="false" aria-describedby="phoneError">
+              <p id="phoneError" aria-live="polite"></p>
+            </div>
+            <div class="wide">
+              <label for="email">Електронна пошта</label>
+              <input required id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="maria@example.com" aria-describedby="emailError" aria-invalid="false">
+              <p id="emailError" aria-live="polite"></p>
+            </div>
+            <div class="wide">
+              <label for="message">Повідомлення <span id="counter">0 / 1000</span></label>
+              <textarea required id="message" name="message" rows="3" minlength="10" maxlength="1000" aria-invalid="false" aria-describedby="messageError counter" placeholder="Напиши щонайменше 10 символів"></textarea>
+              <p id="messageError" aria-live="polite"></p>
+            </div>
+            <div class="wide">
+              <label class="consent9" for="consent"><input required type="checkbox" id="consent" name="consent" aria-describedby="consentError" aria-invalid="false">Погоджуюся з політикою конфіденційності</label>
+              <p id="consentError" aria-live="polite"></p>
+            </div>
+            <button type="submit" disabled class="wide bg-honey text-night rounded-lg min-h-12 font-bold hover:bg-[#ffd08c]">Надіслати <span aria-hidden="true">↗</span></button>
+            <noscript>Увімкни JavaScript для перевірки форми.</noscript>
+          </form>
+        </div>
+        <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-text">
+          <div>
+            <span aria-hidden="true">✓</span>
+            <h3 id="confirmation-title" class="font-display text-2xl font-bold">Перевірку пройдено</h3>
+            <p id="confirmation-text" class="text-soft">Усі поля заповнено правильно. Це демонстрація, тому повідомлення не надіслано.</p>
+            <button type="button" autofocus class="bg-honey text-night rounded-lg min-h-12 font-bold">Закрити</button>
+          </div>
+        </dialog>
+      </section>
+    </main>
+    <footer class="border-line bg-surface border-t">
+      <div
+        class="mx-auto grid w-full max-w-[1244px] gap-6 px-5 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2fr_1fr_1fr]"
+      >
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a title="Вечір у кадрі" href="#top"
+            class="font-display flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-tight lg:text-xl"
+            ><img src="assets/icons/logo.svg" width="44" height="28" alt="">Вечір у кадрі</a>
+          <p class="text-soft mt-3 text-sm">© 2026 Вечір у кадрі. Підбір кіно українською.</p>
+        </div>
+        <nav aria-label="Підбір кіно">
+          <h2 class="mb-2 font-bold">Для перегляду</h2>
+          <a title="Добірки" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#collections"
+            >Добірки</a>
+          <a title="Обрати фільм" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#pick"
+            >Обрати фільм</a>
+        </nav>
+        <nav aria-label="Довідка">
+          <h2 class="mb-2 font-bold">Про сервіс</h2>
+          <a title="Кінотеатр у Львові" class="flex min-h-11 items-center hover:text-honey" href="#cinema">Кінотеатр у Львові</a>
+          <a href="#budget" class="hover:text-honey flex min-h-11 items-center">Бюджет вечора</a>
+          <a title="Часті запитання" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#faq"
+            >Часті запитання</a>
+          <a href="#artwork" class="hover:text-honey flex min-h-11 items-center">За кадром</a>
+          <a href="#feedback" class="hover:text-honey flex min-h-11 items-center">Зворотний зв’язок</a>
+          <a title="На початок ↑" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
+            href="#top"
+            >На початок ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
+    <script src="assets/js/media.js"></script>
+  </body>
+</html>
