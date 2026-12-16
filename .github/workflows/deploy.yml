@@ -1,0 +1,40 @@
+name: CI/CD Production Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab12-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check scripts, HTML and calculator
+        run: |
+          for file in *.js assets/js/*.js; do node --check "$file"; done
+          node tests/check.cjs
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69.4.0
+      - name: Pull production settings for lab 12
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          test -n "$VERCEL_TOKEN"
+          vercel pull --yes --environment=production --project vechir-u-kadri-lab12 --scope cherr1ks --token="$VERCEL_TOKEN"
+      - name: Deploy lab 12 to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prod --yes --project vechir-u-kadri-lab12 --scope cherr1ks --token="$VERCEL_TOKEN"
