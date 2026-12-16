@@ -6,7 +6,7 @@
 .intro9 p {line-height:1.6;max-width:42ch}
 .ticket9 {display:none}
 #privacy {margin-top:1rem;font-size:.94rem}
-#privacy summary {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#privacy summary {display:flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px}
 #privacy summary::after {content:"+";margin-left:.6rem}
 #privacy[open] summary::after {content:"−"}
 @media (min-width:64rem) {
@@ -27,7 +27,7 @@
 #feedback-form [data-valid]:is(input,textarea) {border-color:#72dfb8}
 #feedback-form [aria-live]:not(:empty) {color:#ffadad;font-size:.85rem;margin-top:.38rem;overflow-wrap:anywhere}
 #feedback-form [data-valid]+[aria-live] {color:#84e7c3}
-#feedback-form .consent9 {display:flex;gap:.7rem;min-height:44px;align-items:center;cursor:pointer;font-weight:400}
+#feedback-form .consent9 {display:flex;gap:.7rem;min-height:48px;align-items:center;cursor:pointer;font-weight:400}
 #consent {width:1.3rem;height:1.3rem;accent-color:#ffbc5c;flex-shrink:0}
 #counter {float:right;color:#c2cad8;font-size:.8rem;font-weight:400}
 #feedback button {cursor:pointer;padding:.7rem 1rem}

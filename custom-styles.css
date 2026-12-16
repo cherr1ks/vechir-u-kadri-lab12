@@ -105,7 +105,7 @@ details[open] summary .chevron {
 .feature7 { padding-block:2.5rem;align-items:center;scroll-margin-top:1rem }
 .feature7 h2 { font:800 clamp(1.8rem,3vw,2.6rem)/1.15 Manrope,sans-serif;letter-spacing:-.035em }
 .feature7 .eyebrow { font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;color:var(--color-honey);margin:0 0 .8rem }
-.feature7 a,.weather7 button { display:flex;align-items:center;color:var(--color-honey);font-weight:700;min-height:44px;width:fit-content;cursor:pointer }
+.feature7 a,.weather7 button { display:flex;align-items:center;color:var(--color-honey);font-weight:700;min-height:48px;width:fit-content;cursor:pointer }
 .feature7 a:hover,.weather7 button:hover { text-decoration:underline }
 .frame7 { display:block;width:100%;max-width:var(--player);border:0;border-radius:var(--radius);box-shadow:var(--shadow);background:var(--color-surface) }
 .movie7 { aspect-ratio:16/9 }
@@ -133,3 +133,6 @@ body :is(button,summary) {min-width:48px}
 #collections .tools10 button,body #toggle {min-width:48px;min-height:48px}
 body #budget .extra,body #clearBudget {min-height:48px}
 #budget .extra:has(:focus-visible) {outline:2px solid #ffbc5c;outline-offset:2px}
+
+#faq .touch-link {display:flex;align-items:center;min-height:48px;width:fit-content;color:var(--color-honey);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+#menu :is(a,summary), #dropdown a, .feature7 a, #feedback button, #confirmation button {min-height:48px}
