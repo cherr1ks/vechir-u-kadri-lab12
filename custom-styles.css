@@ -119,3 +119,17 @@ details[open] summary .chevron {
   .feature7 {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(2rem,5vw,4rem)}
 }
 
+
+/* Доступні області натискання й перехід на телефон */
+.transfer {display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;padding-block:2rem 3rem}
+.transfer img {border-radius:8px}
+.transfer p {color:#c2cad8;margin-top:.3rem}
+.transfer a {color:#ffbc5c;display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;overflow-wrap:anywhere}
+.transfer div {min-width:0}
+body :is(button,summary,.min-h-11, #budget .extra, #clearBudget, #menu a,footer a) {min-height:48px}
+body :is(button,summary) {min-width:48px}
+#collections .dots10 {flex-wrap:wrap}
+#collections .dots10 .swiper-pagination-bullet {width:48px;height:48px}
+#collections .tools10 button,body #toggle {min-width:48px;min-height:48px}
+body #budget .extra,body #clearBudget {min-height:48px}
+#budget .extra:has(:focus-visible) {outline:2px solid #ffbc5c;outline-offset:2px}

@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://vechir-u-kadri-lab12.vercel.app/">
+    <meta property="og:title" content="Вечір у кадрі — що подивитися сьогодні?">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:url" content="https://vechir-u-kadri-lab12.vercel.app/">
+    <meta property="og:image" content="https://vechir-u-kadri-lab12.vercel.app/assets/images/hero.webp">
+    <meta property="og:description" content="Вибери фільм за настроєм і порахуй бюджет походу в кіно.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <title>Кінобюджет і підбір фільмів на вечір українською — Вечір у кадрі</title>
     <meta
       name="description"
@@ -16,7 +25,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="weather.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
     <link rel="stylesheet" href="assets/css/media.css">
   <link rel="stylesheet" href="assets/css/widget.css">
     <script defer src="assets/js/widget.js"></script>
@@ -105,7 +114,7 @@
             ><span class="icon icon-play" aria-hidden="true"></span>Обрати фільм</a>
         </div>
         <img
-          src="assets/images/hero.webp" fetchpriority="high"
+          src="assets/images/hero.webp" srcset="assets/images/hero-small.webp 680w, assets/images/hero.webp 1672w" sizes="(max-width: 767px) 100vw, 85vw" fetchpriority="high"
           class="screen -z-10 h-[min(80vw,460px)] w-full object-cover object-right md:absolute md:right-6 md:h-auto md:w-[85%]"
           alt=""
           width="1672"
@@ -259,7 +268,7 @@
             class="swiper-slide group border-line bg-surface hover:border-honey/70 focus-within:border-honey flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border transition duration-300 hover:shadow-xl"
           >
             <img
-              src="assets/images/screen.png"
+              src="assets/images/screen-small.webp"
               alt=""
               loading="lazy"
               width="640"
@@ -444,7 +453,7 @@
         </div>
         <video class="frame7 movie7" controls playsinline preload="none"
           aria-label="Big Buck Bunny — короткометражний фільм Blender"
-          poster="https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg">
+          poster="assets/images/poster.webp">
           <source src="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4" type="video/mp4">
           <source src="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" type="video/mp4">
           <a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Дивитися на YouTube</a>
@@ -542,9 +551,9 @@
         <h2 class="font-display text-3xl font-extrabold" id="art-title">За кадром</h2>
         <p class="text-soft mb-6">Відкрий зображення, щоб роздивитися деталі й перегорнути альбом.</p>
         <div class="art10">
-          <a href="assets/images/screen.png" data-fancybox="frames" data-caption="Афіша — Світло кінопроєктора на вигнутому екрані"><img loading="lazy" src="assets/images/screen.png" alt="Світло кінопроєктора на вигнутому екрані"><span>Афіша ↗</span></a>
-          <a href="assets/images/mark.png" data-fancybox="frames" data-caption="Знак — Кіноплівка з помаранчевим знаком відтворення"><img loading="lazy" src="assets/images/mark.png" alt="Кіноплівка з помаранчевим знаком відтворення"><span>Знак ↗</span></a>
-          <a href="assets/images/icons.png" data-fancybox="frames" data-caption="Піктограми — Щит, годинник і діаграма"><img loading="lazy" src="assets/images/icons.png" alt="Щит, годинник і діаграма"><span>Піктограми ↗</span></a>
+          <a href="assets/images/screen.webp" data-fancybox="frames" data-caption="Афіша — Світло кінопроєктора на вигнутому екрані"><img loading="lazy" decoding="async" width="1280" height="720" src="assets/images/screen.webp" alt="Світло кінопроєктора на вигнутому екрані"><span>Афіша ↗</span></a>
+          <a href="assets/images/mark.webp" data-fancybox="frames" data-caption="Знак — Кіноплівка з помаранчевим знаком відтворення"><img loading="lazy" decoding="async" width="744" height="266" src="assets/images/mark.webp" alt="Кіноплівка з помаранчевим знаком відтворення"><span>Знак ↗</span></a>
+          <a href="assets/images/icons.webp" data-fancybox="frames" data-caption="Піктограми — Щит, годинник і діаграма"><img loading="lazy" decoding="async" width="768" height="288" src="assets/images/icons.webp" alt="Щит, годинник і діаграма"><span>Піктограми ↗</span></a>
         </div>
       </section>
       <section id="feedback" aria-labelledby="feedback-title" class="wrap7">
@@ -601,6 +610,13 @@
         </dialog>
       </section>
     </main>
+    <aside class="wrap7 transfer" aria-label="Перехід на телефон">
+      <img src="assets/images/qr.png" width="112" height="112" alt="QR-код для відкриття сайту на телефоні" loading="lazy">
+      <div><strong>Відкрити на телефоні</strong>
+        <p>Наведи камеру на код або скопіюй посилання.</p>
+        <a href="https://vechir-u-kadri-lab12.vercel.app/">vechir-u-kadri-lab12.vercel.app</a>
+      </div>
+    </aside>
     <footer class="border-line bg-surface border-t">
       <div
         class="mx-auto grid w-full max-w-[1244px] gap-6 px-5 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2fr_1fr_1fr]"
@@ -635,9 +651,9 @@
         </nav>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
-    <script src="assets/js/media.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
+    <script defer src="assets/js/media.js"></script>
   </body>
 </html>

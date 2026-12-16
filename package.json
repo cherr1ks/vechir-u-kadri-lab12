@@ -1,5 +1,5 @@
 {
-  "name": "vechir-u-kadri-lab11",
+  "name": "vechir-u-kadri-lab12",
   "private": true,
   "scripts": {
     "start": "vite --host 0.0.0.0",

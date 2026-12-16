@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.querySelector("#collections");
+  if (!root) return;
   const pause = root.querySelector(".pause10");
   const banner = document.querySelector("#typed-text");
+  if (!pause || !root.querySelector(".reel10")) return;
   let typed, slider;
   let paused = reduced;
   if (window.Swiper) {
@@ -44,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stop) { slider?.autoplay.stop(); typed?.stop(); }
     else { slider?.autoplay.start(); typed?.start(); }
     pause.textContent = stop ? "▶ Пуск" : "Ⅱ Пауза";
-    pause.setAttribute("aria-label", stop ? "Увімкнути анімацію" : "Зупинити анімацію");
+    pause.setAttribute("aria-label", stop ? "▶ Пуск анімації" : "Ⅱ Пауза анімації");
   }
   changeMotion(paused);
   pause.addEventListener("click", () => changeMotion(!paused));
